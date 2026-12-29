@@ -12,5 +12,5 @@
 La chiave si trova in HyperSave, **Sistema › Licenza**. Prima dell'installazione si ricava in PowerShell:
 
 ```powershell
-$g=(Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Cryptography').MachineGuid.Trim().ToUpperInvariant();$h=[Security.Cryptography.SHA256]::Create().ComputeHash([Text.Encoding]::UTF8.GetBytes("HyperSave/licenza/1|$g"));$a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';'HS-'+((0..3|%{$i=$_*4;-join($h[$i..($i+3)]|%{$a[$_%32]})})-join'-')
+$g=(Get-ItemProperty 'HKLM:/SOFTWARE/Microsoft/Cryptography').MachineGuid.Trim().ToUpperInvariant();$h=[Security.Cryptography.SHA256]::Create().ComputeHash([Text.Encoding]::UTF8.GetBytes('HyperSave/licenza/1|'+$g));$a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';$k='HS';for($i=0;$i -lt 16;$i++){if($i%4 -eq 0){$k+='-'};$k+=$a[$h[$i]%32]};$k
 ```
